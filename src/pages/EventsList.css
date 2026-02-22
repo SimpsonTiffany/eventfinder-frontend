@@ -1,62 +1,111 @@
 .events-page {
-  padding: 40px;
-  max-width: 1400px;
+  padding: 1rem;
+  max-width: 87.5rem;
+  /* 1400px */
   margin: 0 auto;
 }
 
 .loading {
   text-align: center;
-  padding: 100px 0;
-  font-size: 24px;
+  padding: 6rem 0;
+  font-size: 1.25rem;
   color: #666;
 }
 
 .page-header {
-  margin-bottom: 40px;
+  margin-bottom: 1.5rem;
 }
 
 .page-header h1 {
-  font-size: 42px;
+  font-size: 2rem;
   color: #2c3e50;
-  margin-bottom: 10px;
+  margin: 0 0 0.5rem 0;
 }
 
 .page-header p {
-  font-size: 18px;
+  font-size: 1rem;
   color: #666;
 }
 
+/* MOBILE FIRST: stack sidebar + grid */
 .events-container {
   display: flex;
-  gap: 40px;
+  flex-direction: column;
+  gap: 1rem;
 }
 
+/* sidebar takes full width on mobile */
 .sidebar {
-  width: 280px;
-  flex-shrink: 0;
+  width: 100%;
 }
 
+/* keep the filter box looking nice */
 .filter-section {
   background-color: white;
-  padding: 25px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
 }
 
 .filter-section h2 {
-  font-size: 24px;
-  margin-bottom: 15px;
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem 0;
   color: #2c3e50;
 }
 
 .filter-note {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #999;
 }
 
+/* 1 column on mobile */
 .events-grid {
-  flex: 1;
+  width: 100%;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 30px;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* TABLET: 2 columns */
+@media (min-width: 48rem) {
+
+  /* 768px */
+  .events-page {
+    padding: 1.5rem;
+  }
+
+  .page-header h1 {
+    font-size: 2.25rem;
+  }
+
+  .events-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+/* DESKTOP: sidebar + grid side by side */
+@media (min-width: 64rem) {
+
+  /* 1024px */
+  .events-page {
+    padding: 2rem;
+  }
+
+  .events-container {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .sidebar {
+    width: 18rem;
+    /* ~288px */
+    flex-shrink: 0;
+  }
+
+  .events-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
 }
